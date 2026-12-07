@@ -126,8 +126,9 @@ export function Play() {
     setFeedback({ visible: true, correct });
     if (!correct) {
       setShake(true);
+    } else {
+      advanceTimer.current = window.setTimeout(advanceRound, FEEDBACK_MS);
     }
-    advanceTimer.current = window.setTimeout(advanceRound, FEEDBACK_MS);
   };
 
   const handleAnswer = (correct: boolean) => {
@@ -190,7 +191,7 @@ export function Play() {
   return (
     <main className="play page-enter">
       <header className="play__header">
-        <a className="farq-outpost" href="https://thereisfarq.github.io/" aria-label="Farq Outpost home"><span>Farq Outpost | All Tools</span><span className="outpost-arrow" aria-hidden="true">↗</span></a>
+        <a className="farq-outpost" href="https://thereisfarq.github.io/#tools" aria-label="All tools at Farq Outpost"><span>Farq Outpost | All Tools</span><span className="outpost-arrow" aria-hidden="true">↗</span></a>
         <Link to="/" className="play__back" onMouseEnter={playHoverSound}>
           ← Back
         </Link>
@@ -238,7 +239,7 @@ export function Play() {
       <FeedbackToast
         visible={feedback.visible}
         correct={feedback.correct}
-        fontName={question.correctFont.family}
+        font={question.correctFont}
         onSkip={advanceRound}
       />
     </main>
