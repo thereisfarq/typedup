@@ -191,7 +191,7 @@ export function Play() {
   return (
     <main className="play page-enter">
       <header className="play__header">
-        <a className="farq-outpost" href="https://thereisfarq.github.io/#tools" aria-label="All tools at Farq Outpost"><span>Farq Outpost | All Tools</span><span className="outpost-arrow" aria-hidden="true">↗</span></a>
+        <a className="farq-outpost" href="https://www.thereisfarq.in/outpost/#tools" aria-label="Back to The Desk"><span>Back to The Desk</span><span className="outpost-arrow" aria-hidden="true">↗</span></a>
         <Link to="/" className="play__back" onMouseEnter={playHoverSound}>
           ← Back
         </Link>

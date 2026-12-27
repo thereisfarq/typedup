@@ -8,7 +8,7 @@ export interface FontEntry {
   url: string;
 }
 
-const CACHE_KEY = "typedup-fonts-catalog";
+const CACHE_KEY = "typedup-fonts-catalog-v2";
 const CACHE_TTL_MS = 60 * 60 * 1000;
 const loadedIds = new Set<string>();
 

@@ -15,7 +15,7 @@ export function Home() {
 
   return (
     <main className="home page-enter">
-      <a className="farq-outpost farq-outpost--home" href="https://thereisfarq.github.io/#tools" aria-label="All tools at Farq Outpost"><span>Farq Outpost | All Tools</span><span className="outpost-arrow" aria-hidden="true">↗</span></a>
+      <a className="farq-outpost farq-outpost--home" href="https://www.thereisfarq.in/outpost/#tools" aria-label="Back to The Desk"><span>Back to The Desk</span><span className="outpost-arrow" aria-hidden="true">↗</span></a>
       <button
         type="button"
         className="home__share-trigger"

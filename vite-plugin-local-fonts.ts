@@ -138,7 +138,7 @@ export function scanProjectFonts(): LocalFontCatalogEntry[] {
       if (!font) continue;
 
       const family = font.familyName?.trim();
-      if (!family) continue;
+      if (!family || /^(unnamed|unknown|untitled)(?:\s+font)?$/i.test(family)) continue;
 
       const url = toPublicUrl(filePath);
       const entry: ScannedFile = {
