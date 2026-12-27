@@ -12,6 +12,7 @@ const fontkit = require("fontkit") as {
 
 interface FontkitFont {
   familyName?: string;
+  hasGlyphForCodePoint(codePoint: number): boolean;
   subfamilyName?: string;
   post?: { isFixedPitch?: boolean };
   "OS/2"?: { sFamilyClass?: number };
@@ -90,7 +91,7 @@ function pickScore(font: FontkitFont): number {
 
 function isFontFile(name: string): boolean {
   const lower = name.toLowerCase();
-  return lower.endsWith(".ttf") || lower.endsWith(".otf") || lower.endsWith(".ttc");
+  return lower.endsWith(".ttf") || lower.endsWith(".otf");
 }
 
 function walkFonts(dir: string, out: string[]): void {
@@ -138,7 +139,8 @@ export function scanProjectFonts(): LocalFontCatalogEntry[] {
       if (!font) continue;
 
       const family = font.familyName?.trim();
-      if (!family || /^(unnamed|unknown|untitled)(?:\s+font)?$/i.test(family)) continue;
+      if (!family || family.startsWith(".") || /^(unnamed|unknown|untitled)(?:\s+font)?$/i.test(family)) continue;
+      if (["A", "a", "g", "R"].some(letter => !font.hasGlyphForCodePoint(letter.charCodeAt(0)))) continue;
 
       const url = toPublicUrl(filePath);
       const entry: ScannedFile = {
@@ -257,6 +259,20 @@ export function localFontsPlugin(): Plugin {
     buildStart() {
       refreshCatalog("public");
       logStartupOnce();
+    },
+    writeBundle({ dir }) {
+      if (!dir) return;
+      const dist = path.resolve(dir);
+      const distFonts = path.join(dist, "fonts");
+      if (!fs.existsSync(distFonts)) return;
+      const keep = new Set(catalog.map(entry => path.resolve(dist, entry.url)));
+      // Vite copies the public tree verbatim. Ship only the files the game
+      // can select and any accompanying licence text.
+      for (const entry of fs.readdirSync(distFonts, { recursive: true, withFileTypes: true })) {
+        if (!entry.isFile() || /^(license|licence|ofl|copying)([._-]|$)/i.test(entry.name)) continue;
+        const asset = path.join(entry.parentPath, entry.name);
+        if (!keep.has(asset)) fs.unlinkSync(asset);
+      }
     },
   };
 }
